@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060913" />
+    <title>MewEnglish — 30 Saniyede İngilizce Seviyeni Ölç</title>
+    <link rel="icon" type="image/png" href="./assets/mewenglish-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./codes.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="ambient-dots" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            src="./assets/mewenglish-icon.png"
+            alt="MewEnglish logosu"
+            class="brand-icon"
+            width="36"
+            height="36"
+          />
+          <span class="brand-name">MewEnglish</span>
+        </div>
+        <span class="topbar-badge">Seviye Testi</span>
+      </header>
+
+      <!-- 1. GİRİŞ EKRANI -->
+      <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
+        <article class="glass-card hero-card">
+          <div class="mascot-ring">
+            <img
+              src="./assets/akademisyen-mew.webp"
+              alt="Akademisyen Mew"
+              class="mascot-img"
+              width="108"
+              height="108"
+            />
+          </div>
+
+          <h1 id="intro-title" class="hero-title">30 Saniyede İngilizce Seviyeni Ölç!</h1>
+          <p class="hero-subtitle">
+            8 soruluk mini testi çöz, 1 Haftalık Premium Plus kodunu anında kap.
+          </p>
+
+          <ul class="meta-pills" aria-label="Test bilgileri">
+            <li class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span>8 Soru</span>
+            </li>
+            <li class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+              <span>~45 Saniye</span>
+            </li>
+            <li class="meta-pill meta-pill--accent">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 18h18v-2H3v2z" />
+                <path d="M4 14l2-8 6 4 6-4 2 8H4z" />
+              </svg>
+              <span>1 Hafta Premium</span>
+            </li>
+          </ul>
+
+          <button id="btn-start" type="button" class="btn btn-primary btn-shimmer">
+            <span>Teste Başla</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </button>
+        </article>
+      </section>
+
+      <!-- 2. MİNİ QUIZ AKIŞI (8 SORU) -->
+      <section id="screen-quiz" class="screen" aria-labelledby="quiz-question" hidden>
+        <article class="glass-card quiz-card">
+          <div class="quiz-progress-head">
+            <span id="quiz-counter" class="quiz-counter">1 / 8</span>
+            <span id="quiz-level-tag" class="level-tag">A1</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="1"
+            aria-valuemax="8"
+            aria-valuenow="1"
+            aria-label="Test ilerlemesi"
+          >
+            <div id="quiz-progress-fill" class="progress-fill" style="width: 12.5%"></div>
+          </div>
+
+          <h2 id="quiz-question" class="quiz-question"></h2>
+
+          <div id="quiz-options" class="quiz-options" role="group" aria-label="Cevap seçenekleri"></div>
+
+          <div id="quiz-milestone" class="milestone-overlay" aria-live="polite" hidden>
+            <div class="milestone-badge">
+              <span class="milestone-ring" aria-hidden="true"></span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+              </svg>
+            </div>
+            <h3 id="milestone-title" class="milestone-title">Harika gidiyorsun!</h3>
+            <p id="milestone-sub" class="milestone-sub">İlk 2 soru tamam, şimdi B1 başlıyor.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. SONUÇ VE ÖDÜL EKRANI -->
+      <section id="screen-result" class="screen" aria-labelledby="result-level-badge" hidden>
+        <article class="glass-card result-card">
+          <div class="result-top">
+            <div class="mascot-ring mascot-ring--accent">
+              <img
+                src="./assets/king-mew.webp"
+                alt="Kral Mew"
+                class="mascot-img"
+                width="92"
+                height="92"
+              />
+            </div>
+
+            <div class="result-summary">
+              <span class="result-kicker">Değerlendirme Sonucu • Tahmini Düzey</span>
+              <div id="result-level-badge" class="result-level-badge">Tahmini Düzey: B1</div>
+              <p id="result-score" class="result-score">4 / 8 doğru • 36 / 100 puan</p>
+            </div>
+          </div>
+
+          <div class="cefr-ladder-wrap" aria-label="Tahmini seviye ölçeği">
+            <div class="cefr-ladder" role="list">
+              <span class="cefr-step" data-level="A1" role="listitem">A1</span>
+              <span class="cefr-step" data-level="A2" role="listitem">A2</span>
+              <span class="cefr-step" data-level="B1" role="listitem">B1</span>
+              <span class="cefr-step" data-level="B2" role="listitem">B2</span>
+              <span class="cefr-step" data-level="C1" role="listitem">C1</span>
+            </div>
+            <div class="cefr-goal">
+              <svg class="icon cefr-goal-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="3" x2="12" y2="5" />
+              </svg>
+              <span id="result-next-goal"></span>
+            </div>
+          </div>
+
+          <p id="result-message" class="result-message"></p>
+
+          <div class="ai-callout">
+            <svg class="icon ai-callout-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+              <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />
+            </svg>
+            <p class="ai-callout-text">
+              Hatalı olduğun gramer konularını MewEnglish içinde AI analizle hemen kapatabilirsin.
+            </p>
+          </div>
+
+          <div class="promo-box border-beam-box">
+            <div class="promo-head">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+                <rect x="2" y="7" width="20" height="5" rx="1.5" />
+                <line x1="12" y1="22" x2="12" y2="7" />
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+              </svg>
+              <span>1 Haftalık Premium Plus Kodun</span>
+            </div>
+
+            <div class="promo-code-row">
+              <code id="promo-code-text" class="promo-code">ORNEK-KOD-1</code>
+              <button id="btn-copy-code" type="button" class="btn-copy">
+                <svg id="copy-icon-copy" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg
+                  id="copy-icon-check"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="copy-label">Kodu Kopyala</span>
+              </button>
+            </div>
+
+            <ol class="redeem-steps" aria-label="Aktivasyon adımları">
+              <li>
+                <span class="step-num">1</span>
+                <span>Önce aşağıdaki butonla Google Play kod ekranını açıp kodu onayla.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>MewEnglish&apos;i indirip açtığında 1 Haftalık Premium Plus otomatik aktif olur.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="result-actions">
+            <a
+              id="btn-redeem"
+              href="https://play.google.com/redeem"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-shimmer"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+              <span>1 Haftalık Premium&apos;u Aktif Et</span>
+            </a>
+
+            <a
+              id="btn-download"
+              href="https://play.google.com/store/apps/details?id=com.arjin.mewenglish"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12" />
+                <polyline points="7 10 12 15 17 10" />
+                <path d="M5 20h14" />
+              </svg>
+              <span>MewEnglish&apos;i Google Play&apos;den İndir</span>
+            </a>
+
+            <button id="btn-retake" type="button" class="btn-ghost">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>Testi Tekrar Çöz</span>
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
